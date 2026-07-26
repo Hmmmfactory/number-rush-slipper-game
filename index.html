@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f4f3ed" />
+  <title>NUMBER RUSH — 1부터 50까지</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=DM+Mono:wght@400;500&family=Noto+Sans+KR:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <a class="brand" href="#" id="brand" aria-label="게임 다시 시작">
+        <span>NUMBER</span><strong>RUSH</strong>
+      </a>
+      <p class="rule">1 → 50 / 순서대로 빠르게</p>
+      <button class="reset-button" id="resetButton" type="button">다시 섞기 ↻</button>
+    </header>
+
+    <section class="scoreboard" aria-label="게임 기록">
+      <div class="next-panel">
+        <span class="utility-label">NEXT NUMBER</span>
+        <strong id="nextNumber">01</strong>
+        <span class="progress-copy" id="progressCopy">READY / 50</span>
+      </div>
+      <div class="stopwatch" aria-live="polite">
+        <span class="utility-label">STOPWATCH</span>
+        <time id="timer" datetime="PT0S">00:00.00</time>
+        <div class="timer-track" aria-hidden="true"><i id="timerProgress"></i></div>
+      </div>
+      <div class="best-panel">
+        <span class="utility-label">BEST THIS VISIT</span>
+        <strong id="bestTime">--:--.--</strong>
+        <span>오답 페널티 없음</span>
+      </div>
+    </section>
+
+    <section class="play-area" aria-label="숫자 순서 클릭 게임">
+      <div class="board-heading">
+        <div>
+          <span class="utility-label">VISUAL SPEED TEST / 50 KEYS</span>
+          <h1>눈은 빠르게,<br><em>발은 편안하게.</em></h1>
+        </div>
+        <p>흩어진 숫자 중 <b>1</b>부터 <b>50</b>까지 순서대로 누르세요. 첫 숫자를 누르는 순간 시간이 시작됩니다.</p>
+      </div>
+
+      <div class="number-board" id="numberBoard" aria-label="무작위로 배치된 1부터 50까지 숫자">
+        <div class="start-layer" id="startLayer">
+          <span>50개의 숫자가 준비됐어요</span>
+          <button id="startButton" type="button">시작하기 <b>→</b></button>
+          <small>누르면 숫자가 다시 섞입니다. 초시계는 1을 누를 때 시작됩니다.</small>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>POINTER / TOUCH / KEYBOARD</span>
+      <span>RECOVERY SPEED LAB · 2026</span>
+    </footer>
+  </main>
+
+  <dialog id="completeDialog">
+    <article class="recovery-card">
+      <button class="close-dialog" id="closeDialog" type="button" aria-label="결과 화면 닫기">×</button>
+      <div class="product-hero">
+        <div class="finish-stamp">
+          <span>FINISH</span>
+          <strong id="finalTime">00:00.00</strong>
+        </div>
+        <img src="slipper.png" alt="연두색 리커버리 슬리퍼" />
+        <div class="happy-face" aria-hidden="true">
+          <i></i><i></i><b></b>
+        </div>
+      </div>
+
+      <div class="recovery-copy">
+        <p class="clear-label"><span></span> 01 → 50 / COMPLETE</p>
+        <h2>빨리 하느라<br><em>힘들었죠?</em></h2>
+        <p class="lead">편안한 슬리퍼로 회복해볼까요?</p>
+        <div class="result-strip">
+          <span>MY RECORD</span><strong id="recordTime">00:00.00</strong>
+          <button id="playAgain" type="button">한 번 더 ↻</button>
+        </div>
+
+        <p class="benefit-copy">리커버리 슬리퍼 소식과 구매 혜택을 가장 먼저 받아보세요.</p>
+        <form id="recoveryForm">
+          <div class="field-row">
+            <label>이메일
+              <input name="email" type="email" autocomplete="email" placeholder="you@email.com" required />
+            </label>
+            <label>연락처
+              <input name="phone" type="tel" autocomplete="tel" placeholder="010-0000-0000" required />
+            </label>
+          </div>
+          <label class="consent">
+            <input type="checkbox" required />
+            <span>마케팅 정보 수신 및 개인정보 수집에 동의합니다.</span>
+          </label>
+          <button class="submit-button" type="submit">
+            회복 혜택 받아보기 <b>→</b>
+          </button>
+        </form>
+        <small class="privacy">입력 정보는 소식 및 혜택 안내 목적으로만 사용됩니다.</small>
+      </div>
+    </article>
+  </dialog>
+
+  <script src="game.js"></script>
+</body>
+</html>
